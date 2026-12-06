@@ -201,7 +201,7 @@ Total Training Events:      179,951
 Stealth Events (Positive):  1,343 (0.75%)
 Normal Events (Negative):   178,608 (99.25%)
 
-Train/Test Split:           Same dataset (no leakage)
+Train/Test Split:           Synthetic train/test files (see Limitations)
 Class Weight:               ~133:1 (imbalance handling)
 Sequence Length:            20 events per host
 Feature Dimension:          30 base + 64 GNN embeddings = 94 total
@@ -319,6 +319,15 @@ Contributions welcome! Areas of interest:
 - 📧 **Issues**: [Open an issue](https://github.com/DevSharma03/Stealth_Lateral_Movement_Detection/issues)
 - 💬 **Discussions**: [Start a discussion](https://github.com/DevSharma03/Stealth_Lateral_Movement_Detection/discussions)
 - 👤 **Maintainer**: [DevSharma03](https://github.com/DevSharma03)
+
+---
+
+## ⚠️ Limitations and honest evaluation notes
+
+- **Synthetic data only.** All results come from the telemetry produced by `data_generator.ipynb`. The model has not been validated on real enterprise logs, so treat the numbers as a proof of concept, not production performance.
+- **Accuracy is not the right headline metric.** Only 0.75% of events are positive, so a model that predicts "normal" every time already scores about 99% accuracy. Judge the model on **precision, recall, F1 and PR-AUC for the stealth class** (computed in `model_main.ipynb`).
+- **Train/test independence should be verified.** The two CSVs are the same size. If you reuse them, confirm that attack windows and hosts do not overlap between train and test, ideally with a split by time or by host.
+- **Next steps:** time-based and host-based splits, a baseline (Isolation Forest alone, Bi-LSTM alone) for ablation, and evaluation on a public dataset such as LANL.
 
 ---
 
